@@ -3,7 +3,19 @@ from rest_framework import serializers
 from users.models import User
 
 
-class UserSerializer(serializers.ModelSerializer):
+class UserProfileSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=False,
+        min_length=8,
+    )
+
     class Meta:
         model = User
-        fields = '__all__'
+        fields = ('id', 'email', 'phone', 'city', 'avatar', 'password')
+
+    def update(self, instance, validated_data):
+        password = validated_data.pop('password', None)
+        user = super().update(instance, validated_data)
+        if password:
+            user.set_password(password)
+            user.save(update_fields=['password'])
+        return user
