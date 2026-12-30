@@ -6,9 +6,11 @@ from lms.models import Course, Lesson
 
 
 class LessonSerializer(ModelSerializer):
+
     class Meta:
         model = Lesson
         fields = '__all__'
+        read_only_fields = ('owner',)
 
 
 class CourseSerializer(ModelSerializer):
@@ -18,6 +20,7 @@ class CourseSerializer(ModelSerializer):
     class Meta:
         model = Course
         fields = '__all__'
+        read_only_fields = ('owner',)
 
     def get_lessons_count(self, course):
         return course.lessons.count()
