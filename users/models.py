@@ -21,16 +21,37 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    email = models.EmailField(max_length=255, unique=True, verbose_name='Почта')
+    email = models.EmailField(
+        max_length=255,
+        unique=True,
+        verbose_name='Почта'
+    )
     phone = models.CharField(
-        max_length=35, blank=True, null=True, verbose_name='Телефон'
+        max_length=35,
+        blank=True,
+        null=True,
+        verbose_name='Телефон'
     )
-    city = models.CharField(max_length=100, blank=True, null=True, verbose_name='Город')
+    city = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        verbose_name='Город'
+    )
     avatar = models.ImageField(
-        upload_to='users/avatars/', blank=True, null=True, verbose_name='Аватар'
+        upload_to='users/avatars/',
+        blank=True,
+        null=True,
+        verbose_name='Аватар'
     )
-    is_active = models.BooleanField(default=True, verbose_name='Активен')
-    is_staff = models.BooleanField(default=False, verbose_name='Сотрудник')
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='Активен'
+    )
+    is_staff = models.BooleanField(
+        default=False,
+        verbose_name='Сотрудник'
+    )
 
     objects = UserManager()
 
@@ -51,10 +72,32 @@ class Payment(models.Model):
         ("transfer", "Перевод на счет"),
     )
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='payments', verbose_name='Пользователь')
-    date_of_payment = models.DateTimeField(auto_now_add=True, verbose_name='Дата оплаты')
-    paid_course = models.ForeignKey(Course, on_delete=models.CASCADE, blank=True, null=True, related_name='payments', verbose_name='Оплаченный курс')
-    paid_lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, blank=True, null=True, related_name='payments', verbose_name='Оплаченный урок')
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='payments',
+        verbose_name='Пользователь'
+    )
+    date_of_payment = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Дата оплаты'
+    )
+    paid_course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        blank=True,
+        null=True,
+        related_name='payments',
+        verbose_name='Оплаченный курс'
+    )
+    paid_lesson = models.ForeignKey(
+        Lesson,
+        on_delete=models.CASCADE,
+        blank=True,
+        null=True,
+        related_name='payments',
+        verbose_name='Оплаченный урок'
+    )
     amount = models.PositiveIntegerField(verbose_name='Сумма оплаты')
     payment_method = models.CharField(
         max_length=20,
